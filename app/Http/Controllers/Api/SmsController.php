@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Repositories\SmsMessageRepository;
 use App\Services\SmsService;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Symfony\Component\HttpFoundation\Response;
 
 class SmsController extends Controller
 {
@@ -36,7 +37,7 @@ class SmsController extends Controller
         return SmsMessageResource::collection($created)->additional([
             'message' => 'SMS queued.',
             'queued' => $created->count(),
-        ]);
+        ])->response()->setStatusCode(Response::HTTP_ACCEPTED);
     }
 
     public function history(SmsHistoryRequest $request): AnonymousResourceCollection

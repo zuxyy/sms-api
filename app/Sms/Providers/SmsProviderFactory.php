@@ -3,19 +3,31 @@
 namespace App\Sms\Providers;
 
 use InvalidArgumentException;
+use Illuminate\Contracts\Container\Container;
 
 class SmsProviderFactory
 {
-    public function make(string $provider): SmsProviderInterface
+    public function __construct(private readonly Container $container)
     {
-        $provider = strtolower(trim($provider));
+    }
 
-        return match ($provider) {
-            'fake' => new FakeSmsProvider(),
-            'eskiz' => new EskizProvider(),
-            'playmobile' => new PlaymobileProvider(),
-            default => throw new InvalidArgumentException("Unknown SMS provider: {$provider}"),
-        };
+    public function make(?string $provider): SmsProviderInterface
+    {
+        $key = strtolower(trim((string) ($provider ?: config('sms.default_provider', 'fake'))));
+
+        /** @var array<string, class-string> $map */
+        $map = (array) config('sms.providers', []);
+
+        $class = $map[$key] ?? null;
+        if (!is_string($class) || $class === '') {
+            throw new InvalidArgumentException("Unknown SMS provider: {$key}");
+        }
+
+        $instance = $this->container->make($class);
+        if (!$instance instanceof SmsProviderInterface) {
+            throw new InvalidArgumentException("Provider {$class} must implement SmsProviderInterface");
+        }
+
+        return $instance;
     }
 }
-

@@ -11,7 +11,6 @@ Production-ready REST API for sending SMS via a per-project provider (Fake/Eskiz
 ### Installation
 
 ```powershell
-cd C:\zuxy\www
 copy .env.example .env
 php artisan key:generate
 php artisan migrate
@@ -65,10 +64,9 @@ Providers supported: `fake`, `eskiz`, `playmobile`.
 
 ### API
 
-All endpoints require an API key via:
+All endpoints require an API key via header only:
 
 - Header: `X-API-KEY: <api_key>`
-- Or request field/query: `api_key`
 
 #### Send SMS (single/bulk)
 
@@ -78,7 +76,6 @@ Request body:
 
 ```json
 {
-  "api_key": "string",
   "phones": ["+998901234567", "+998933334455"],
   "message": "Test message"
 }

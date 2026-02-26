@@ -13,9 +13,10 @@ class SendSmsRequest extends FormRequest
 
     public function rules(): array
     {
+        $maxPhones = (int) config('sms.max_phones_per_request', 100);
+
         return [
-            'api_key' => ['required', 'string'],
-            'phones' => ['required', 'array', 'min:1'],
+            'phones' => ['required', 'array', 'min:1', 'max:'.$maxPhones],
             'phones.*' => ['required', 'string', 'regex:/^\\+998\\d{9}$/', 'distinct'],
             'message' => ['required', 'string', 'max:1000'],
         ];
@@ -28,4 +29,3 @@ class SendSmsRequest extends FormRequest
         ];
     }
 }
-

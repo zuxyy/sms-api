@@ -15,9 +15,8 @@ class ProjectApiKeyMiddleware
 
     public function handle(Request $request, Closure $next): Response
     {
-        $apiKey = $request->input('api_key')
-            ?? $request->query('api_key')
-            ?? $request->header('X-API-KEY');
+        // Contract: API key is validated ONLY via header.
+        $apiKey = $request->header('X-API-KEY');
 
         if (!is_string($apiKey) || $apiKey === '') {
             return response()->json([

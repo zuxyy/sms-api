@@ -15,7 +15,6 @@ class SmsHistoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'api_key' => ['sometimes', 'string'],
             'from_date' => ['sometimes', 'date'],
             'to_date' => ['sometimes', 'date', 'after_or_equal:from_date'],
             'status' => ['sometimes', 'string', 'in:'.implode(',', SmsStatus::values())],
@@ -31,4 +30,3 @@ class SmsHistoryRequest extends FormRequest
         ];
     }
 }
-
